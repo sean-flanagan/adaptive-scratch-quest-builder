@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adaptive Scratch Quest Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Phase 4 proof of concept</p>
+        <h1>Adaptive Scratch Quest Builder</h1>
+      </div>
+      <button id="printReport" class="ghost-button" type="button">Print report</button>
+    </header>
+
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="artifact-title">
+        <div class="hero-copy">
+          <p class="eyebrow">AI-powered adaptive gamification</p>
+          <h2 id="artifact-title">Match one Scratch lesson to different learner motivation profiles.</h2>
+          <p>
+            This prototype narrows the full project into a classroom-ready implementation test:
+            the same middle school technology objective is adapted for competitive, narrative,
+            or social learners while the learning goal stays consistent.
+          </p>
+          <div class="scratch-brand-row" aria-label="Scratch-inspired lesson elements">
+            <span class="cat-badge" aria-hidden="true">
+              <span class="cat-ear left"></span>
+              <span class="cat-ear right"></span>
+              <span class="cat-face">
+                <span class="cat-eye left"></span>
+                <span class="cat-eye right"></span>
+                <span class="cat-smile"></span>
+              </span>
+            </span>
+            <span class="block-pill motion">motion</span>
+            <span class="block-pill events">events</span>
+            <span class="block-pill control">control</span>
+            <span class="block-pill sensing">sensing</span>
+          </div>
+        </div>
+        <div class="lesson-objective" aria-label="Core lesson objective">
+          <span>Core objective</span>
+          <strong>Create a Scratch maze using events, loops, conditionals, and debugging.</strong>
+          <p>All adaptive versions keep this same objective so personalization changes the route, not the rigor.</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Prototype workspace">
+        <aside class="survey-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Step 1</p>
+            <h2>Student Motivation Survey</h2>
+          </div>
+
+          <form id="surveyForm">
+            <label>
+              Student name
+              <input id="studentName" name="studentName" value="Sample Student" />
+            </label>
+
+            <fieldset>
+              <legend>What most motivates this learner?</legend>
+              <label class="choice">
+                <input type="radio" name="motivation" value="competitive" checked />
+                Earning points, levels, badges, or challenge status.
+              </label>
+              <label class="choice">
+                <input type="radio" name="motivation" value="narrative" />
+                Working inside a story, mission, or creative world.
+              </label>
+              <label class="choice">
+                <input type="radio" name="motivation" value="social" />
+                Collaborating, sharing ideas, or helping classmates.
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Where does the learner need support?</legend>
+              <label class="choice">
+                <input type="checkbox" name="support" value="clear checkpoints" checked />
+                Clear checkpoints
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="support" value="debugging prompts" checked />
+                Debugging prompts
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="support" value="peer feedback roles" />
+                Peer feedback roles
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="support" value="extension challenge" />
+                Extension challenge
+              </label>
+            </fieldset>
+
+            <label>
+              Current confidence
+              <input id="confidence" name="confidence" type="range" min="1" max="5" value="3" />
+              <span id="confidenceLabel">3 / 5</span>
+            </label>
+          </form>
+        </aside>
+
+        <section class="output-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Step 2</p>
+            <h2>Adaptive Lesson Output</h2>
+          </div>
+
+          <div id="profileBadge" class="profile-badge competitive">
+            <span>Recommended profile</span>
+            <strong>Competitive Learner</strong>
+          </div>
+
+          <div class="activity-grid">
+            <article class="activity-box">
+              <h3><span class="mini-icon stage-icon" aria-hidden="true"></span>Lesson frame</h3>
+              <p id="lessonFrame"></p>
+            </article>
+            <article class="activity-box">
+              <h3><span class="mini-icon sprite-icon" aria-hidden="true"></span>Student task</h3>
+              <p id="studentTask"></p>
+            </article>
+            <article class="activity-box">
+              <h3><span class="mini-icon debug-icon" aria-hidden="true"></span>Teacher supports</h3>
+              <ul id="teacherSupports"></ul>
+            </article>
+            <article class="activity-box">
+              <h3><span class="mini-icon dashboard-icon" aria-hidden="true"></span>Evidence to collect</h3>
+              <ul id="evidenceList"></ul>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="dashboard" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <p class="eyebrow">Step 3</p>
+          <h2 id="dashboard-title">Implementation Evidence Dashboard</h2>
+        </div>
+
+        <div class="simulation-controls" aria-label="Class simulation controls">
+          <div>
+            <strong>Classroom simulation</strong>
+            <p>Run a simulated implementation with 12 learner profiles to generate evidence for Phase 4.</p>
+          </div>
+          <button id="runSimulation" class="ghost-button accent-button" type="button">Run simulation</button>
+        </div>
+
+        <div class="metrics">
+          <div>
+            <span>Simulated learners</span>
+            <strong id="metricLearners">12</strong>
+          </div>
+          <div>
+            <span>Average engagement</span>
+            <strong id="metricEngagement">4.2 / 5</strong>
+          </div>
+          <div>
+            <span>Completion rate</span>
+            <strong id="metricCompletion">83%</strong>
+          </div>
+          <div>
+            <span>Revision need</span>
+            <strong id="metricRevision">Survey clarity</strong>
+          </div>
+        </div>
+
+        <div class="learner-cards" id="learnerCards" aria-label="Simulated learner cards"></div>
+
+        <p class="asset-note compact-note">
+          Scratch-style visuals are included for this course artifact based on the permission you said you received.
+          Scratch is a project of the Scratch Foundation; this prototype is not affiliated with or endorsed by the Scratch Foundation.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Sample implementation data for Phase 4</caption>
+            <thead>
+              <tr>
+                <th>Profile</th>
+                <th>Learners</th>
+                <th>Completion</th>
+                <th>Engagement</th>
+                <th>Observed pattern</th>
+              </tr>
+            </thead>
+            <tbody id="dataRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prototype-lab" aria-labelledby="lab-title">
+        <div class="section-heading">
+          <p class="eyebrow">Prototype lab</p>
+          <h2 id="lab-title">What the adaptive system would generate</h2>
+        </div>
+        <div class="lab-grid">
+          <article>
+            <h3><span class="mini-icon event-icon" aria-hidden="true"></span>AI prompt template</h3>
+            <p>
+              Create a Scratch maze lesson for a <strong id="promptProfile">competitive learner</strong>.
+              Keep the objective: events, loops, conditionals, and debugging. Adapt only the motivation
+              frame, scaffolds, and reflection prompts.
+            </p>
+          </article>
+          <article>
+            <h3><span class="mini-icon condition-icon" aria-hidden="true"></span>Teacher review rule</h3>
+            <p>
+              The teacher approves every generated lesson before students use it, checking for age-appropriate
+              language, privacy, accessibility, bias, and alignment with the Scratch objective.
+            </p>
+          </article>
+          <article>
+            <h3><span class="mini-icon variable-icon" aria-hidden="true"></span>Student reflection</h3>
+            <p id="reflectionPrompt">
+              Which coding problem did you debug today, and how did the challenge format affect your motivation?
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="report" aria-labelledby="report-title">
+        <div class="section-heading">
+          <p class="eyebrow">Step 4</p>
+          <h2 id="report-title">Phase 4 Report Notes</h2>
+        </div>
+
+        <div class="report-grid">
+          <article>
+            <h3>Implementation process</h3>
+            <p>
+              I implemented a proof-of-concept version of the AI-powered adaptive gamification
+              system using one Scratch maze lesson. Instead of building a full platform, I narrowed
+              the project to a motivation survey, three adaptive lesson versions, and a teacher
+              dashboard.
+            </p>
+          </article>
+          <article>
+            <h3>Data collection</h3>
+            <p>
+              I used simulated learner profiles and data to test whether the prototype could
+              preserve the same learning objective while adapting the motivational frame. Evidence
+              included completion rate, engagement rating, time-on-task notes, and learner comments.
+            </p>
+          </article>
+          <article>
+            <h3>Critical reflection</h3>
+            <p>
+              The prototype suggests that AI can help a teacher rapidly create differentiated
+              gamified lesson versions. The main weakness is that profile matching can oversimplify
+              student motivation, so teacher review and student choice remain necessary.
+            </p>
+          </article>
+          <article>
+            <h3>Next iteration</h3>
+            <p>
+              The next version should improve survey questions, add student choice between modes,
+              include a stronger privacy note, and test the activity with real student feedback
+              rather than simulated data only.
+            </p>
+          </article>
+        </div>
+
+        <div class="generated-report">
+          <div class="report-toolbar">
+            <h3>Generated Phase 4 summary</h3>
+            <button id="copyReport" class="ghost-button" type="button">Copy summary</button>
+          </div>
+          <textarea id="reportDraft" readonly></textarea>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
